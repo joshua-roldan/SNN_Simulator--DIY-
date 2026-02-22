@@ -11,7 +11,7 @@ from mpl_toolkits.mplot3d import Axes3D
 import random
 import time
 
-#random.seed(10)
+random.seed(100)
 
 """ ------------------------------------------- """
 """       Create Geometric Network              """
@@ -82,16 +82,7 @@ snn.visualize_graph(fig_int=0)
 
 
 """ ------- Visualize the spike train ---------- """
-neuralData = []
-for ii in snn.node_set.keys():
-    node = snn.node_set[ii]
-    activation_times = node.activation_times
-    neuralData.append(activation_times)
+snn.store_spiking_events()
+neuralData = snn.neural_data
+print('Neural data', neuralData)
 fig_int=1; plot_spike_train(fig_int, neuralData, snn.number_of_nodes)
-
-
-
-
-
-
-

@@ -18,6 +18,8 @@ class SpikingGraph(nx.DiGraph):
         self.link_nodes_to_edges()
         # Initialize the causal path tree.
         self.create_causal_path_tree()
+        # Initialize neural data aka spiking events.
+        self.neural_data = []
         
 
     def link_nodes_to_edges(self):
@@ -106,6 +108,12 @@ class SpikingGraph(nx.DiGraph):
     def __str__(self):
         return f"number of nodes: {self.number_of_nodes}\nnode set: {self.node_set}\nnumber of edges: {self.number_of_edges} \nedge set: {self.edge_set}"
 
+
+    def store_spiking_events(self):
+        for ii in self.node_set.keys():
+            node = self.node_set[ii]
+            activation_times = node.activation_times
+            self.neural_data.append(activation_times)
 
     def visualize_graph(self, fig_int):
         number_of_nodes = len(self.node_set.items())
