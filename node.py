@@ -1,6 +1,6 @@
 import numpy as np
 import random
-import edge
+from . import edge
 import time
 
 

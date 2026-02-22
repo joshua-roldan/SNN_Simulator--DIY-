@@ -1,4 +1,4 @@
-import node
+from . import node
 from collections import deque
 import numpy as np
 

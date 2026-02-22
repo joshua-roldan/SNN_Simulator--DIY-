@@ -3,23 +3,23 @@ import numpy as np
 import matplotlib.pyplot as plt
 import time
 
-from path2vec import CausalPathTreeNode
+from .path2vec import CausalPathTreeNode
 
 class SpikingGraph(nx.DiGraph):
     def __init__(self, node_set, edge_set):
         super().__init__()
         # Define a dictionary whose integer key-values map to an Node object.
         self.node_set = node_set
-        self.number_of_nodes = len(node_set.keys())
+        self.number_of_nodes = len(self.node_set.keys())
         # Define a dictionary whose integer key-values map to an Edge object.
         self.edge_set = edge_set
-        self.number_of_edges = len(edge_set.keys())
+        self.number_of_edges = len(self.edge_set.keys())
         # Connect node to edge data.
         self.link_nodes_to_edges()
         # Initialize the causal path tree.
         self.create_causal_path_tree()
         # Initialize neural data aka spiking events.
-        self.neural_data = []
+        self.spiking_events = []
         
 
     def link_nodes_to_edges(self):
@@ -113,7 +113,7 @@ class SpikingGraph(nx.DiGraph):
         for ii in self.node_set.keys():
             node = self.node_set[ii]
             activation_times = node.activation_times
-            self.neural_data.append(activation_times)
+            self.spiking_events.append(activation_times)
 
     def visualize_graph(self, fig_int):
         number_of_nodes = len(self.node_set.items())

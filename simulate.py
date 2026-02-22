@@ -1,8 +1,8 @@
-from snn import SpikingGraph
-from node import Node
-from edge import Edge
-from path2vec import CausalPathTreeNode
-from work_bench import plot_spike_train
+from .snn import SpikingGraph
+from .node import Node
+from .edge import Edge
+from .path2vec import CausalPathTreeNode
+from .work_bench import plot_spike_train
 
 import networkx as nx
 import numpy as np
@@ -76,13 +76,14 @@ for time_step in range(number_of_time_steps):
     # If a node does activate, let it send new signals to its neighbors.
     snn.check_if_a_node_activates(global_time)
 
+# Store the spiking events.
+snn.store_spiking_events()
+#spiking_events = snn.spiking_events
 
 """ ------- Visualize the graph connectivity --- """
 snn.visualize_graph(fig_int=0)
 
 
 """ ------- Visualize the spike train ---------- """
-snn.store_spiking_events()
-neuralData = snn.neural_data
-print('Neural data', neuralData)
-fig_int=1; plot_spike_train(fig_int, neuralData, snn.number_of_nodes)
+print('Spiking Events:', snn.spiking_events)
+fig_int=1; plot_spike_train(fig_int, snn.spiking_events, snn.number_of_nodes)
