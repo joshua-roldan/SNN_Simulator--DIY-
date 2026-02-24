@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 import random
 import time
+import copy
 
 
 
@@ -20,7 +21,7 @@ class Simulator:
 
     def create_crdm_network(self, number_of_nodes=10, number_of_edges=25):
 
-        #random.seed(100)
+        random.seed(100)
 
         node_set = {}
         edge_set = {}
@@ -48,14 +49,13 @@ class Simulator:
         self.snn = SpikingGraph(node_set, edge_set)
 
     
-    def simulate_network(self):
+    def simulate_network(self, nodes_to_stimulate= [0, 1, 2, 3, 4]):
 
         # Initialize the global time.
         print('global time: ', self.global_time)
 
         # Begin the dynamics.
         #snn.stimulus(node_to_stimulate = 0)
-        nodes_to_stimulate= [0, 1, 2, 3, 4]
         self.snn.stimuli(nodes_to_stimulate)#, 5, 6, 7, 8, 9])
 
         # Continue the dynamics.
@@ -77,6 +77,13 @@ class Simulator:
     def store_spiking_events(self):
         self.snn.store_spiking_events()
 
+    def get_spike_frequency_vector(self):
+        sfv = []
+        for node, spks in enumerate(self.snn.spiking_events):
+            sfv.append( len(spks) )
+        sfv = np.array(sfv)
+        return sfv
+
     def simulation_time_lapsed(self):
         print('simulated')
         print('simulation lapsed: ', self.global_time)
@@ -89,5 +96,33 @@ class Simulator:
     def visualize_spike_train(self):
         print('Spiking Events:', self.snn.spiking_events)
         fig_int=1; plot_spike_train(fig_int, self.snn.spiking_events, self.snn.number_of_nodes)
+
+
+class LoopSimulator():
+    def __init__(self):
+        self.spike_freq_list = []
+
+    def create_root_sim(self, number_of_nodes=10, number_of_edges=25):
+        # 'root simulator': Make the original version of the underlying snn and parameters which will process all input data.
+        self.root_sim = Simulator()
+        self.root_sim.create_crdm_network(number_of_nodes, number_of_edges)
+        print('Created underlying network')
+
+    def add_simulation(self, class_label = None, nodes_to_stimulate=[0, 1, 2, 3, 4] ):
+        sim_copy = copy.deepcopy(self.root_sim)
+        sim_copy.simulate_network(nodes_to_stimulate)
+        sim_copy.simulation_time_lapsed()
+        sim_copy.store_spiking_events()
+        #sim_copy.visualize_spike_train()
+        sfv = sim_copy.get_spike_frequency_vector()
+        self.spike_freq_list.append(sfv)
+
+    
+
+
+
+    
+
+
 
 
